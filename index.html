@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lovish | Personal Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0d111b;
+  color: white;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: #151b29;
+  z-index: 1000;
+
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #8888ff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 13px;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: #8888ff;
+}
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.hero .tag {
+  color: #8888ff;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-size: 55px;
+  margin: 15px 0;
+}
+
+.hero h2 {
+  color: #a5a8bc;
+  font-size: 22px;
+}
+
+.hero p {
+  max-width: 550px;
+  margin-top: 15px;
+  color: #c5c8d5;
+}
+
+.btn {
+  display: inline-block;
+  background: #7777ff;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 7px;
+  margin-top: 25px;
+}
+
+section {
+  padding: 75px 9%;
+  text-align: center;
+}
+
+section h2 {
+  color: #8888ff;
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+section p {
+  color: #c5c8d5;
+}
+
+.card {
+  background: #171e2d;
+  padding: 25px;
+  margin: 15px auto;
+  border-radius: 12px;
+  max-width: 650px;
+  border: 1px solid #292f40;
+}
+
+.card h3 {
+  color: #a5a5ff;
+  margin-bottom: 10px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.skill {
+  background: #242b40;
+  color: #c8c8ff;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+
+footer {
+  background: #151b29;
+  padding: 25px;
+  text-align: center;
+  color: #a5a8bc;
+}
+
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav a {
+    margin: 0 5px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero h2 {
+    font-size: 19px;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+}
+  /* Projects Section Upgrade */
+#projects .card {
+  padding: 24px;
+  border-radius: 18px;
+  transition: 0.3s ease;
+}
+
+#projects .card h3 {
+  color: #a5a5ff;
+  margin-bottom: 16px;
+  font-size: 20px;
+  letter-spacing: 0.4px;
+}
+
+#projects .card p {
+  line-height: 1.7;
+}
+
+section .card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #8888ff;
+  box-shadow: 0 0 12px rgba(136, 136, 255, 0.2),
+              0 12px 25px rgba(120, 90, 255, 0.25);
+  background: linear-gradient(145deg, #292f50, #1b233b);
+}
+
+#projects .card:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 0 10px rgba(136, 136, 255, 0.18),
+              0 12px 25px rgba(120, 90, 255, 0.22);
+}
+
+#contact .card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #8888ff;
+  box-shadow: 0 0 12px rgba(136, 136, 255, 0.2),
+              0 12px 25px rgba(120, 90, 255, 0.25);
+  background: linear-gradient(145deg, #292f50, #1b233b);
+}
+
+.project-tag {
+  display: inline-block;
+  background: #29264b;
+  color: #c5b5ff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 5px 4px 0 0;
+}
+  /* Skills Section Upgrade */
+#skills .card {
+  text-align: center;
+  padding: 24px 12px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #202a42, #151b2c);
+  border: 1px solid rgba(150, 130, 255, 0.3);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+  transition: 0.3s ease;
+  min-width: 130px;
+}
+  #skills .card:hover {
+  transform: translateY(-6px);
+  border-color: #9990ff;
+  box-shadow: 0 0 22px rgba(136, 136, 255, 0.3);
+  }
+
+#skills .card h3 {
+  color: #a5a5ff;
+  margin-bottom: 10px;
+}
+
+#skills .card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 20px rgba(136, 136, 255, 0.25);
+}
+
+@media (max-width: 600px) {
+  #skills .card {
+    margin-bottom: 15px;
+  }
+}
+  
+/* Mobile Navigation Upgrade */
+
+@media (max-width: 600px) {
+
+  header {
+    padding: 16px 12px;
+    gap: 14px;
+    flex-direction: column;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+    width: 100%;
+  }
+
+  nav a {
+    font-size: 14px;
+    padding: 5px 0;
+  }
+
+}
+
+  /* Smooth card animations */
+
+.card {
+  transition: transform 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #8888ff;
+}
+
+.btn {
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: #5555dd;
+  transform: translateY(-3px);
+}
+  
+/* Glowing portfolio design */
+
+.hero h1 {
+  background: linear-gradient(90deg, #ffffff, #8888ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn {
+  background: linear-gradient(90deg, #5555dd, #9b59ff);
+  box-shadow: 0 0 18px rgba(120, 90, 255, 0.35);
+}
+
+section h2 {
+  text-shadow: 0 0 15px rgba(136, 136, 255, 0.3);
+}
+
+.card {
+  background: linear-gradient(145deg, #1b2335, #121827);
+  border: 1px solid #45416e;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+}
+
+  html {
+  scroll-behavior: smooth;
+}
+
+section {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  /* Skills Cards Layout */
+/* Skills Cards Layout */
+#skills .skill-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 500px;
+  margin: 30px auto;
+  border: 1px solid #6258a5;
+  border-radius: 22px;
+  padding: 22px;
+  background: rgba(25, 30, 50, 0.65);
+  box-shadow: 0 0 22px rgba(136, 136, 255, 0.12);
+}
+
+#skills .skill:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 50%;
+}
+#skills .skill {
+  padding: 20px 18px;
+text-align: left;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #252d48, #171d30);
+  border: 1px solid #6258a5;
+  color: #d5d2ff;
+  font-size: 16px;
+  box-shadow: 0 5px 18px rgba(100, 80, 255, 0.12);
+  transition: 0.3s ease;
+}
+  #skills .skill-list {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  }
+  .hero .btn {
+  margin: 6px 4px;
+  }
+  #about .card p {
+  text-align: left;
+}
+
+.hero-description {
+  margin-bottom: 30px;
+}
+  #skills .skill:hover {
+  transform: translateY(-6px);
+  border-color: #8888ff;
+  box-shadow: 0 8px 25px rgba(136, 136, 255, 0.3);
+  background: linear-gradient(145deg, #353d65, #202944);
+  }
+  .project-info {
+  margin-top: 18px;
+  padding: 12px 15px;
+  background: rgba(136, 136, 255, 0.08);
+  border-left: 3px solid #8888ff;
+  border-radius: 8px;
+}
+
+.project-info p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #d5d2ff;
+}
+  .contact-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #6258a5, #9b59ff);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.contact-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(155, 89, 255, 0.5);
+  background: linear-gradient(135deg, #8069d8, #ad70ff);
+}
+  #contact .card {
+  text-align: center;
+  padding: 35px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #252d48, #171d30);
+  border: 1px solid #6258a5;
+  box-shadow: 0 5px 20px rgba(100, 80, 255, 0.12);
+  transition: 0.3s ease;
+  }
+
+#contact .card p {
+  line-height: 1.9;
+  color: #c5c8d5;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+  html {
+  scroll-padding-top: 0;
+}
+
+#home {
+  scroll-margin-top: 0;
+  }
+  /* Expandable Skills Design */
+
+#skills .skill {
+  padding: 18px;
+  text-align: left;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #252d48, #171d30);
+  border: 1px solid #6258a5;
+  color: #d5d2ff;
+  transition: 0.3s ease;
+}
+
+#skills .skill summary {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  list-style: none;
+}
+
+#skills .skill ul {
+  margin-top: 18px;
+  padding: 15px 8px 15px 20px;
+  padding-left: 20px;
+box-sizing: border-box;
+  line-height: 2.1;
+  color: #c5c8d5;
+  background: rgba(136, 136, 255, 0.06);
+  border-radius: 12px;
+  animation: skillOpen 0.4s ease;
+}
+
+@keyframes skillOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#skills .skill li {
+  font-size: 14px;
+  }
+  #skills .skill summary {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#skills .skill summary:focus,
+#skills .skill summary:active {
+  outline: none;
+  box-shadow: none;
+    }
+  .project-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.project-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  background: linear-gradient(145deg, #353d65, #202944);
+  border: 1px solid #6258a5;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(136, 136, 255, 0.2);
+}
+
+.project-heading h3 {
+  margin-bottom: 5px !important;
+}
+
+.project-subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a5a5ff;
+}
+  #projects .card > p {
+  color: #c5c8d5;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+  }
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LOVISH.</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+  <p class="tag">HELLO, WELCOME TO MY PORTFOLIO</p>
+
+  <h1>I'm Lovish</h1>
+  <h2 class="hero-title">B.Com Student | Aspiring Professional</h2>
+
+<p class="hero-description">
+  I am passionate about learning new skills, developing practical knowledge,
+  and growing professionally through continuous learning and dedication.
+</p>
+
+  <a href="#about" class="btn">Explore My Portfolio</a>
+  <a href="#contact" class="btn">Let's Connect</a>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <h2>About Me</h2>
+
+  <div class="card">
+
+    <p>
+      Hello! I'm Lovish, a B.Com student with a strong interest in business, finance, and technology. I enjoy learning new skills, exploring computer applications, and improving my communication abilities.
+
+I believe that consistency, dedication, and continuous learning are essential for personal and professional growth. My goal is to expand my knowledge, develop practical skills, and build a successful professional career.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+  <h2>My Education</h2>
+
+  <div class="card">
+
+    <h3>Bachelor of Commerce (B.Com)</h3>
+
+    <p>Graduation - Pursuing</p>
+    <p>Kurukshetra University (KUK)</p>
+
+    <p>
+      Currently developing my knowledge
+      of commerce, business and finance.
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Senior Secondary Education</h3>
+
+    <p>12th Standard - Completed</p>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+  <h2>My Skills</h2>
+
+  <p>Some of the skills I have been developing:</p>
+
+  
+<div class="skill-list">
+
+  <details class="skill">
+    <summary>Computer Basics</summary>
+    <ul>
+      <li>Introduction to Computer</li>
+      <li>Hardware and Software</li>
+      <li>Input and Output Devices</li>
+      <li>CPU and Memory</li>
+      <li>Operating System</li>
+      <li>Internet Basics</li>
+      <li>File Management</li>
+      <li>Computer Shortcut Keys</li>
+    </ul>
+  </details>
+
+  <details class="skill">
+    <summary>Communication</summary>
+    <ul>
+      <li>Verbal Communication</li>
+      <li>Written Communication</li>
+      <li>Active Listening</li>
+      <li>Non-verbal Communication</li>
+      <li>Professional Etiquette</li>
+      <li>Email Communication</li>
+    </ul>
+  </details>
+
+  <details class="skill">
+    <summary>MS Office</summary>
+    <ul>
+      <li>MS Word</li>
+      <li>MS Excel</li>
+      <li>MS PowerPoint</li>
+      <li>Document Formatting</li>
+      <li>Basic Excel Formulas</li>
+      <li>Presentation Creation</li>
+    </ul>
+  </details>
+
+  <details class="skill">
+    <summary>Basic Accounting & Financial Concepts</summary>
+    <ul>
+      <li>Accounting Basics</li>
+      <li>Assets and Liabilities</li>
+      <li>Debit and Credit</li>
+      <li>Double Entry System</li>
+      <li>Balance Sheet</li>
+      <li>Revenue and Expenses</li>
+    </ul>
+  </details>
+
+  <details class="skill">
+    <summary>Continuous Learning</summary>
+    <ul>
+      <li>Self Learning</li>
+      <li>Knowledge Improvement</li>
+      <li>Learning New Skills</li>
+      <li>Personal Development</li>
+    </ul>
+  </details>
+
+</div>
+
+
+</section>
+  
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+  <h2>My Projects</h2>
+
+  <div class="card">
+
+    <div class="project-heading">
+  <span class="project-icon">💻</span>
+  <div>
+    <h3>Personal Portfolio Website</h3>
+    <span class="project-subtitle">PERSONAL PROJECT</span>
+  </div>
+    </div>
+
+    <p>
+      My first personal portfolio website, developed
+      with the assistance of AI. It showcases my
+      education, skills and personal journey.
+    </p>
+
+    <div class="project-info">
+      <p><strong>Technologies:</strong> AI-assisted development</p>
+      <p><strong>Status:</strong> In Progress</p>
+    </div>
+
+    <div class="project-tags">
+      <span class="project-tag">AI Assisted</span>
+      <span class="project-tag">Web Design</span>
+      <span class="project-tag">Portfolio</span>
+      <span class="project-tag">In Progress</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- GOALS -->
+
+<section id="goals">
+
+  <h2>My Goals</h2>
+
+  <div class="card">
+
+    <p>
+  My goal is to continuously expand my knowledge,
+  develop practical skills and strengthen my
+  professional abilities.
+
+  I aim to explore different career opportunities,
+  gain valuable experience and build a successful
+  career through dedication and continuous learning.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <h2>Contact Me</h2>
+
+  <div class="card">
+
+    <p>
+      Thank you for visiting my portfolio!
+      Feel free to connect with me.
+    </p>
+
+    <p>📍 Location: Kurukshetra, Haryana, India</p>
+    
+    Email:
+    <a href="mailto:2412lovish@gmail.com" class="contact-btn">
+  Send Me an Email
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <p>© 2026 Lovish | Personal Portfolio</p>
+
+  <p>Designed with passion.</p>
+  <p>
+  <a href="#home">Back to Top ↑</a>
+  </p>
+
+</footer>
+
+</body>
+</html>
