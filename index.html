@@ -66,7 +66,6 @@ body::before {
 a {
   color: inherit;
   text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 button, summary {
@@ -500,9 +499,13 @@ header {
   background: #34d399;
   border-radius: 50%;
 }
+</style>
+</head>
+<body>
+  
+<!-- GOALS -->
 
-/* GOALS */
-
+<style>
 .goals-card {
   max-width: 850px;
   margin: auto;
@@ -549,10 +552,6 @@ header {
   background: rgba(255,255,255,.02);
 }
 
-.contact-item a:hover {
-  color: var(--primary);
-}
-
 /* FOOTER */
 
 footer {
@@ -597,17 +596,11 @@ footer span {
 /* SCROLL REVEAL */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* LOADING INTRO */
+/* LOADING ANIMATION */
 
 #loader {
   position: fixed;
@@ -616,13 +609,7 @@ footer span {
   background: #090914;
   display: grid;
   place-items: center;
-  transition: opacity .5s ease, visibility .5s ease;
-}
-
-#loader.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+  animation: loaderExit .5s ease 1.5s forwards;
 }
 
 .loader-logo {
@@ -641,12 +628,20 @@ footer span {
   to { opacity: 1; transform: scale(1); }
 }
 
+@keyframes loaderExit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 @keyframes heroEnter {
   from { opacity: 0; transform: translateY(25px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* DESKTOP CURSOR GLOW */
+/* CURSOR GLOW */
 
 #cursorGlow {
   position: fixed;
@@ -741,9 +736,6 @@ footer span {
   }
 }
 </style>
-</head>
-
-<body>
 
 <div id="loader">
   <div class="loader-logo">Lovish<span>.</span></div>
@@ -772,9 +764,7 @@ footer span {
 <section class="hero" id="home">
   <div class="container hero-content">
     <span class="eyebrow">WELCOME TO MY PORTFOLIO</span>
-
     <h1>Hi, I'm <span class="gradient-text">Lovish</span></h1>
-
     <h2>B.Com Student | Aspiring Professional</h2>
 
     <p>
@@ -792,10 +782,10 @@ footer span {
 
 <section id="about">
   <div class="container">
-    <h2 class="section-title reveal">About <span class="gradient-text">Me</span></h2>
-    <p class="section-subtitle reveal">A little introduction about who I am and what I enjoy learning.</p>
+    <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+    <p class="section-subtitle">A little introduction about who I am and what I enjoy learning.</p>
 
-    <div class="card about-card reveal">
+    <div class="card about-card">
       <p>
         Hello! I'm Lovish, a B.Com student at Kurukshetra University.
         I have an interest in business, finance, technology and personal development.
@@ -815,17 +805,17 @@ footer span {
 
 <section id="education">
   <div class="container">
-    <h2 class="section-title reveal">My <span class="gradient-text">Education</span></h2>
-    <p class="section-subtitle reveal">My academic journey and educational background.</p>
+    <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
+    <p class="section-subtitle">My academic journey and educational background.</p>
 
     <div class="timeline">
-      <div class="timeline-item card reveal">
+      <div class="timeline-item card">
         <span class="education-label">Currently Pursuing</span>
         <h3>Bachelor of Commerce (B.Com)</h3>
         <p>Kurukshetra University (KUK)</p>
       </div>
 
-      <div class="timeline-item card reveal">
+      <div class="timeline-item card">
         <span class="education-label">Completed</span>
         <h3>Senior Secondary Education</h3>
         <p>12th Completed</p>
@@ -836,12 +826,12 @@ footer span {
 
 <section id="skills">
   <div class="container">
-    <h2 class="section-title reveal">My <span class="gradient-text">Skills</span></h2>
-    <p class="section-subtitle reveal">Areas I am learning and continuously working to improve.</p>
+    <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+    <p class="section-subtitle">Areas I am learning and continuously working to improve.</p>
 
     <div class="skills-grid">
 
-      <details class="skill reveal">
+      <details class="skill">
         <summary>💻 Computer Basics</summary>
         <div class="skill-content">
           <div class="skill-inner">
@@ -855,7 +845,7 @@ footer span {
         </div>
       </details>
 
-      <details class="skill reveal">
+      <details class="skill">
         <summary>🗣️ Communication</summary>
         <div class="skill-content">
           <div class="skill-inner">
@@ -869,7 +859,7 @@ footer span {
         </div>
       </details>
 
-      <details class="skill reveal">
+      <details class="skill">
         <summary>📊 MS Office</summary>
         <div class="skill-content">
           <div class="skill-inner">
@@ -883,7 +873,7 @@ footer span {
         </div>
       </details>
 
-      <details class="skill reveal">
+      <details class="skill">
         <summary>📈 Accounting & Finance</summary>
         <div class="skill-content">
           <div class="skill-inner">
@@ -897,7 +887,7 @@ footer span {
         </div>
       </details>
 
-      <details class="skill reveal">
+      <details class="skill">
         <summary>🌱 Continuous Learning</summary>
         <div class="skill-content">
           <div class="skill-inner">
@@ -917,10 +907,10 @@ footer span {
 
 <section id="projects">
   <div class="container">
-    <h2 class="section-title reveal">My <span class="gradient-text">Projects</span></h2>
-    <p class="section-subtitle reveal">A look at my personal learning and development work.</p>
+    <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+    <p class="section-subtitle">A look at my personal learning and development work.</p>
 
-    <div class="card project-card reveal">
+    <div class="card project-card">
       <div class="project-top">
         <div class="project-icon">💻</div>
         <div class="project-heading">
@@ -949,10 +939,10 @@ footer span {
 
 <section id="goals">
   <div class="container">
-    <h2 class="section-title reveal">My <span class="gradient-text">Goals</span></h2>
-    <p class="section-subtitle reveal">What I want to work towards in my professional journey.</p>
+    <h2 class="section-title">My <span class="gradient-text">Goals</span></h2>
+    <p class="section-subtitle">What I want to work towards in my professional journey.</p>
 
-    <div class="card goals-card reveal">
+    <div class="card goals-card">
       <ul>
         <li>Expand my knowledge in business and finance.</li>
         <li>Develop practical computer and digital skills.</li>
@@ -966,10 +956,10 @@ footer span {
 
 <section id="contact">
   <div class="container">
-    <h2 class="section-title reveal">Get In <span class="gradient-text">Touch</span></h2>
-    <p class="section-subtitle reveal">Feel free to connect with me through email.</p>
+    <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+    <p class="section-subtitle">Feel free to connect with me through email.</p>
 
-    <div class="card contact-card reveal">
+    <div class="card contact-card">
       <p>
         Thank you for visiting my portfolio.
         I appreciate your time and interest.
@@ -982,29 +972,81 @@ footer span {
         </div>
       </div>
 
-      <a href="mailto:2412lovish@gmail.com" class="btn">
-  Contact Me
-</a>
+      <a href="mailto:2412lovish@gmail.com" class="btn btn-primary">
+        Email Me
+      </a>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer>
-  <p>© 2026 Lovish. All Rights Reserved.</p>
+  <p>© 2026 <span>Lovish</span>. All Rights Reserved.</p>
 </footer>
 
-<button id="backToTop" aria-label="Back to top">↑</button>
+<button id="topButton" aria-label="Back to top">↑</button>
 
 <script>
-function hideLoader() {
-  const loader = document.getElementById("loader");
-  if (loader) loader.classList.add("hide");
-}
+/* SKILLS: ONLY ONE OPEN AT A TIME */
 
-window.addEventListener("load", hideLoader);
-document.addEventListener("DOMContentLoaded", hideLoader);
-setTimeout(hideLoader, 2500);
+document.querySelectorAll('.skill').forEach(skill => {
+  skill.addEventListener('toggle', () => {
+    if (skill.open) {
+      document.querySelectorAll('.skill').forEach(other => {
+        if (other !== skill) other.open = false;
+      });
+    }
+  });
+});
+
+/* BACK TO TOP */
+
+const topButton = document.getElementById('topButton');
+
+window.addEventListener('scroll', () => {
+  topButton.classList.toggle('show', window.scrollY > 400);
+});
+
+topButton.addEventListener('click', () => {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+/* DESKTOP CURSOR GLOW */
+
+const cursorGlow = document.getElementById('cursorGlow');
+
+document.addEventListener('mousemove', event => {
+  if (cursorGlow) {
+    cursorGlow.style.left = event.clientX + 'px';
+    cursorGlow.style.top = event.clientY + 'px';
+  }
+});
+
+/* ACTIVE NAVIGATION */
+
+const sections = document.querySelectorAll('main section');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = 'home';
+
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 150) {
+      current = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      'active',
+      link.getAttribute('href') === '#' + current
+    );
+  });
+});
 </script>
 
 </body>
 </html>
+
+  
